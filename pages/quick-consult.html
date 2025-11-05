@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>快速咨询 - 心灵守护</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/consult.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-heart"></i>
+                <span>心灵守护</span>
+            </div>
+            <div class="nav-links">
+                <a href="../index.html">首页</a>
+                <a href="../index.html#services">咨询服务</a>
+                <a href="psychologists.html">咨询师</a>
+                <a href="../index.html#learning">心理学习</a>
+                <a href="../index.html#assessment">心理评估</a>
+            </div>
+            <div class="user-actions">
+                <button class="login-btn" onclick="window.location.href='login.html'">登录</button>
+                <button class="register-btn" onclick="window.location.href='login.html'">注册</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 快速咨询页面 -->
+    <section class="quick-consult-section">
+        <div class="container">
+            <div class="page-header">
+                <h1>快速咨询</h1>
+                <p>填写您的心理困扰信息，我们将为您匹配专业的心理咨询师</p>
+            </div>
+            
+            <div class="consult-content">
+                <div class="consult-form-container">
+                    <form id="consult-form" onsubmit="return false;">
+                        <div class="form-section">
+                            <h3><i class="fas fa-question-circle"></i> 核心心理问题</h3>
+                            <div class="form-group">
+                                <label for="problem-description">问题描述 <span class="required">*</span></label>
+                                <textarea id="problem-description" rows="5" placeholder="请详细描述您目前面临的心理困扰，以便我们更好地了解您的情况..." required></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="duration">问题持续时间 <span class="required">*</span></label>
+                                <select id="duration" required>
+                                    <option value="">请选择</option>
+                                    <option value="less-than-1-month">1个月以内</option>
+                                    <option value="1-3-months">1-3个月</option>
+                                    <option value="3-6-months">3-6个月</option>
+                                    <option value="6-12-months">6-12个月</option>
+                                    <option value="more-than-1-year">1年以上</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>困扰类型 <span class="required">*</span></label>
+                                <div class="checkbox-group">
+                                    <label><input type="checkbox" name="problem-type" value="anxiety"> 焦虑</label>
+                                    <label><input type="checkbox" name="problem-type" value="depression"> 抑郁</label>
+                                    <label><input type="checkbox" name="problem-type" value="stress"> 压力</label>
+                                    <label><input type="checkbox" name="problem-type" value="relationship"> 人际关系</label>
+                                    <label><input type="checkbox" name="problem-type" value="family"> 家庭问题</label>
+                                    <label><input type="checkbox" name="problem-type" value="work"> 职场心理</label>
+                                    <label><input type="checkbox" name="problem-type" value="study"> 学习困扰</label>
+                                    <label><input type="checkbox" name="problem-type" value="emotion"> 情绪管理</label>
+                                    <label><input type="checkbox" name="problem-type" value="other"> 其他</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3><i class="fas fa-headset"></i> 咨询偏好</h3>
+                            <div class="form-group">
+                                <label>偏好咨询方式 <span class="required">*</span></label>
+                                <div class="radio-group">
+                                    <label><input type="radio" name="consult-type" value="video" required> 视频咨询</label>
+                                    <label><input type="radio" name="consult-type" value="voice" required> 语音咨询</label>
+                                    <label><input type="radio" name="consult-type" value="text" required> 文字咨询</label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>咨询师性别偏好</label>
+                                <div class="radio-group">
+                                    <label><input type="radio" name="psychologist-gender" value="male"> 男性</label>
+                                    <label><input type="radio" name="psychologist-gender" value="female"> 女性</label>
+                                    <label><input type="radio" name="psychologist-gender" value="no-preference" checked> 无所谓</label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="consult-time-preference">期望咨询时间</label>
+                                <select id="consult-time-preference">
+                                    <option value="">请选择</option>
+                                    <option value="morning">上午 (9:00-12:00)</option>
+                                    <option value="afternoon">下午 (14:00-18:00)</option>
+                                    <option value="evening">晚上 (19:00-22:00)</option>
+                                    <option value="weekend">周末</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3><i class="fas fa-file-upload"></i> 相关材料</h3>
+                            <div class="form-group">
+                                <label for="file-upload">上传相关资料（如测评报告截图等）</label>
+                                <div class="file-upload">
+                                    <input type="file" id="file-upload" multiple accept="image/*,.pdf,.doc,.docx">
+                                    <div class="upload-hint">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <p>点击或拖拽文件到此处上传</p>
+                                        <small>支持图片、PDF、Word格式，单个文件不超过10MB</small>
+                                    </div>
+                                    <div id="uploaded-files" class="uploaded-files"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3><i class="fas fa-info-circle"></i> 补充信息</h3>
+                            <div class="form-group">
+                                <label for="additional-info">其他需要说明的情况</label>
+                                <textarea id="additional-info" rows="3" placeholder="如有其他需要向咨询师说明的情况，请在此补充..."></textarea>
+                            </div>
+                            
+                            <div class="privacy-agreement">
+                                <label>
+                                    <input type="checkbox" required>
+                                    我已阅读并同意<a href="#">《隐私保护协议》</a>，了解咨询信息将被严格保密
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="cancel-btn" onclick="window.history.back()">取消</button>
+                            <button type="submit" class="submit-btn">提交咨询申请</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="consult-info">
+                    <div class="info-card">
+                        <h3><i class="fas fa-lightbulb"></i> 咨询流程</h3>
+                        <ul class="process-steps">
+                            <li class="step-item">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>提交咨询申请</h4>
+                                    <p>填写您的心理困扰信息</p>
+                                </div>
+                            </li>
+                            <li class="step-item">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>智能匹配咨询师</h4>
+                                    <p>系统根据您的情况匹配专业咨询师</p>
+                                </div>
+                            </li>
+                            <li class="step-item">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>收到匹配通知</h4>
+                                    <p>通过消息中心获取匹配结果</p>
+                                </div>
+                            </li>
+                            <li class="step-item">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h4>开始专业咨询</h4>
+                                    <p>与咨询师沟通，获得专业帮助</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-shield-alt"></i> 隐私保障</h3>
+                        <p>我们严格遵守保密原则，所有咨询信息均受到加密保护，不会向任何第三方泄露您的个人信息和咨询内容。</p>
+                        
+                        <h3 class="mt-40"><i class="fas fa-question-circle"></i> 常见问题</h3>
+                        <div class="faq-mini">
+                            <div class="faq-item">
+                                <h4>提交后多久能匹配到咨询师？</h4>
+                                <p>通常在24小时内完成匹配，工作时间内会更快。</p>
+                            </div>
+                            <div class="faq-item">
+                                <h4>咨询费用如何计算？</h4>
+                                <p>不同咨询师收费标准不同，匹配成功后可查看具体价格。</p>
+                            </div>
+                            <div class="faq-item">
+                                <h4>对匹配结果不满意怎么办？</h4>
+                                <p>可以申请重新匹配，我们会根据您的反馈调整。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="footer-logo">
+                        <i class="fas fa-heart"></i>
+                        <span>心灵守护</span>
+                    </div>
+                    <p>专业的心理咨询与评估平台，守护您的心理健康</p>
+                </div>
+                <div class="footer-links">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="../index.html#services">服务介绍</a></li>
+                        <li><a href="psychologists.html">咨询师团队</a></li>
+                        <li><a href="../index.html#learning">心理学习</a></li>
+                        <li><a href="../index.html#assessment">心理评估</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>联系我们</h4>
+                    <p><i class="fas fa-phone"></i> 400-123-4567</p>
+                    <p><i class="fas fa-envelope"></i> contact@xinlingshouhu.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 北京市朝阳区心理健康中心</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 心灵守护 版权所有 | 京ICP备12345678号</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/consult.js"></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>情绪调节技巧 - 学习详情 - 心灵守护</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/learning.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-heart"></i>
+                <span>心灵守护</span>
+            </div>
+            <div class="nav-links">
+                <a href="../index.html">首页</a>
+                <a href="../index.html#services">咨询服务</a>
+                <a href="psychologists.html">咨询师</a>
+                <a href="../index.html#learning">心理学习</a>
+                <a href="../index.html#assessment">心理评估</a>
+            </div>
+            <div class="user-actions">
+                <div class="user-profile">
+                    <img src="../images/user-avatar.jpg" alt="用户头像">
+                    <div class="user-dropdown">
+                        <a href="profile.html">个人中心</a>
+                        <a href="learning-records.html">学习记录</a>
+                        <a href="assessment-records.html">评估记录</a>
+                        <a href="#" onclick="logout()">退出登录</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 学习详情页面 -->
+    <section class="learning-detail-section">
+        <div class="container">
+            <div class="page-header">
+                <h1>情绪调节技巧</h1>
+                <div class="learning-meta">
+                    <span><i class="fas fa-brain"></i> 情绪管理</span>
+                    <span><i class="fas fa-clock"></i> 总时长：约1.5小时</span>
+                    <span><i class="fas fa-video"></i> 共5个视频</span>
+                    <span class="progress">
+                        <i class="fas fa-tasks"></i> 完成度：<strong>0%</strong>
+                    </span>
+                </div>
+            </div>
+            
+            <div class="learning-content">
+                <!-- 视频播放区域 -->
+                <div class="video-container">
+                    <div class="video-player-wrapper">
+                        <video id="video-player" width="100%" height="auto" controls poster="../images/video-placeholder.jpg">
+                            <source src="#" type="video/mp4">
+                            您的浏览器不支持HTML5视频播放
+                        </video>
+                        
+                        <!-- 视频控制栏 -->
+                        <div class="video-controls">
+                            <button id="play-pause" class="control-btn">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            
+                            <div class="progress-container">
+                                <input type="range" id="progress-bar" min="0" max="100" value="0" class="progress-bar">
+                                <span class="time-display">00:00 / 00:00</span>
+                            </div>
+                            
+                            <div class="volume-control">
+                                <i class="fas fa-volume-up"></i>
+                                <input type="range" id="volume" min="0" max="1" step="0.1" value="1">
+                            </div>
+                            
+                            <div class="playback-speed">
+                                <label for="speed">倍速：</label>
+                                <select id="playback-speed">
+                                    <option value="0.5">0.5x</option>
+                                    <option value="0.75">0.75x</option>
+                                    <option value="1" selected>1.0x</option>
+                                    <option value="1.25">1.25x</option>
+                                    <option value="1.5">1.5x</option>
+                                    <option value="2">2.0x</option>
+                                </select>
+                            </div>
+                            
+                            <button class="control-btn" id="fullscreen">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="video-info">
+                        <h2 id="current-video-title">视频1：情绪识别与接纳</h2>
+                        <div class="video-description">
+                            <p>本节课将帮助您学习如何识别和接纳自己的情绪。我们将探讨情绪的基本类型、身体反应以及接纳情绪的重要性。通过实践练习，您将学会观察自己的情绪而不评判。</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 视频完成验证题 -->
+                    <div id="validation-question" class="validation-question" style="display: none;">
+                        <h3><i class="fas fa-question-circle"></i> 学习验证</h3>
+                        <p>请回答以下问题，验证您已掌握本视频的核心内容：</p>
+                        <form id="validation-form">
+                            <div class="question-item">
+                                <p class="question-text">本视频中提到的情绪基本类型不包括以下哪项？</p>
+                                <div class="options">
+                                    <label><input type="radio" name="answer" value="a"> 快乐</label>
+                                    <label><input type="radio" name="answer" value="b"> 悲伤</label>
+                                    <label><input type="radio" name="answer" value="c"> 愤怒</label>
+                                    <label><input type="radio" name="answer" value="d"> 自满</label>
+                                </div>
+                            </div>
+                            <button type="submit" class="submit-answer-btn">提交答案</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- 视频列表 -->
+                <div class="video-list-container">
+                    <div class="list-header">
+                        <h3><i class="fas fa-list"></i> 课程目录</h3>
+                    </div>
+                    
+                    <div class="video-list">
+                        <div class="video-item active" onclick="loadVideo(1)">
+                            <div class="video-number">1</div>
+                            <div class="video-item-info">
+                                <h4>情绪识别与接纳</h4>
+                                <p>20分钟</p>
+                            </div>
+                            <div class="video-status">
+                                <span class="status-indicator watching"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="video-item" onclick="loadVideo(2)">
+                            <div class="video-number">2</div>
+                            <div class="video-item-info">
+                                <h4>认知重构技巧</h4>
+                                <p>18分钟</p>
+                            </div>
+                            <div class="video-status">
+                                <span class="status-indicator locked"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="video-item" onclick="loadVideo(3)">
+                            <div class="video-number">3</div>
+                            <div class="video-item-info">
+                                <h4>呼吸调节与放松</h4>
+                                <p>25分钟</p>
+                            </div>
+                            <div class="video-status">
+                                <span class="status-indicator locked"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="video-item" onclick="loadVideo(4)">
+                            <div class="video-number">4</div>
+                            <div class="video-item-info">
+                                <h4>情绪表达与沟通</h4>
+                                <p>22分钟</p>
+                            </div>
+                            <div class="video-status">
+                                <span class="status-indicator locked"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="video-item" onclick="loadVideo(5)">
+                            <div class="video-number">5</div>
+                            <div class="video-item-info">
+                                <h4>建立情绪调节习惯</h4>
+                                <p>25分钟</p>
+                            </div>
+                            <div class="video-status">
+                                <span class="status-indicator locked"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 学习进度统计 -->
+                    <div class="learning-stats">
+                        <div class="progress-bar-container">
+                            <div class="progress-label">
+                                <span>学习进度</span>
+                                <span>0%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-value">0</div>
+                                <div class="stat-label">已完成视频</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">0</div>
+                                <div class="stat-label">总学习时长</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">未解锁</div>
+                                <div class="stat-label">测试题</div>
+                            </div>
+                        </div>
+                        
+                        <button class="view-all-records-btn" onclick="window.location.href='learning-records.html'">
+                            查看全部学习记录
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="footer-logo">
+                        <i class="fas fa-heart"></i>
+                        <span>心灵守护</span>
+                    </div>
+                    <p>专业的心理咨询与评估平台，守护您的心理健康</p>
+                </div>
+                <div class="footer-links">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="../index.html#services">服务介绍</a></li>
+                        <li><a href="psychologists.html">咨询师团队</a></li>
+                        <li><a href="../index.html#learning">心理学习</a></li>
+                        <li><a href="../index.html#assessment">心理评估</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>联系我们</h4>
+                    <p><i class="fas fa-phone"></i> 400-123-4567</p>
+                    <p><i class="fas fa-envelope"></i> contact@xinlingshouhu.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 北京市朝阳区心理健康中心</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 心灵守护 版权所有 | 京ICP备12345678号</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 验证成功模态框 -->
+    <div id="success-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>恭喜您！</h3>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <p>您已成功完成本视频的学习！</p>
+                <p>下一个视频已解锁，继续加油！</p>
+                <button class="next-video-btn" onclick="goToNextVideo()">继续学习</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/learning.js"></script>
+</body>
+</html>

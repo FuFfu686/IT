@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>情绪健康评估 - 心理评估 - 心灵守护</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/assessment.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-heart"></i>
+                <span>心灵守护</span>
+            </div>
+            <div class="nav-links">
+                <a href="../index.html">首页</a>
+                <a href="../index.html#services">咨询服务</a>
+                <a href="psychologists.html">咨询师</a>
+                <a href="../index.html#learning">心理学习</a>
+                <a href="../index.html#assessment">心理评估</a>
+            </div>
+            <div class="user-actions">
+                <div class="user-profile">
+                    <img src="../images/user-avatar.jpg" alt="用户头像">
+                    <div class="user-dropdown">
+                        <a href="profile.html">个人中心</a>
+                        <a href="learning-records.html">学习记录</a>
+                        <a href="assessment-records.html">评估记录</a>
+                        <a href="#" onclick="logout()">退出登录</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 评估测试页面 -->
+    <section class="assessment-test-section">
+        <div class="container">
+            <div class="page-header">
+                <h1>情绪健康评估</h1>
+                <p>本测试基于您的学习内容设计，包含12道题目，请在15分钟内完成</p>
+                <div class="test-meta">
+                    <span class="timer"><i class="fas fa-clock"></i> 剩余时间：<strong>15:00</strong></span>
+                    <span class="progress"><i class="fas fa-question-circle"></i> 当前题目：<strong>1/12</strong></span>
+                </div>
+            </div>
+            
+            <div class="test-content">
+                <!-- 测试题目区域 -->
+                <div class="test-questions">
+                    <!-- 题目导航 -->
+                    <div class="question-nav">
+                        <div class="nav-header">
+                            <h3>题目导航</h3>
+                        </div>
+                        <div class="question-numbers">
+                            <button class="question-number active" onclick="goToQuestion(1)">1</button>
+                            <button class="question-number" onclick="goToQuestion(2)">2</button>
+                            <button class="question-number" onclick="goToQuestion(3)">3</button>
+                            <button class="question-number" onclick="goToQuestion(4)">4</button>
+                            <button class="question-number" onclick="goToQuestion(5)">5</button>
+                            <button class="question-number" onclick="goToQuestion(6)">6</button>
+                            <button class="question-number" onclick="goToQuestion(7)">7</button>
+                            <button class="question-number" onclick="goToQuestion(8)">8</button>
+                            <button class="question-number" onclick="goToQuestion(9)">9</button>
+                            <button class="question-number" onclick="goToQuestion(10)">10</button>
+                            <button class="question-number" onclick="goToQuestion(11)">11</button>
+                            <button class="question-number" onclick="goToQuestion(12)">12</button>
+                        </div>
+                        <div class="nav-footer">
+                            <div class="legend">
+                                <span><span class="legend-dot active"></span> 当前</span>
+                                <span><span class="legend-dot answered"></span> 已答</span>
+                                <span><span class="legend-dot unanswered"></span> 未答</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 题目内容 -->
+                    <div class="question-container">
+                        <!-- 第1题 -->
+                        <div class="question-item active" id="question-1">
+                            <div class="question-header">
+                                <span class="question-type">单选题</span>
+                                <span class="question-score">1分</span>
+                            </div>
+                            <div class="question-content">
+                                <h3>1. 以下哪项不属于基本情绪类型？</h3>
+                                <div class="options">
+                                    <label class="option">
+                                        <input type="radio" name="q1" value="a">
+                                        <span class="option-text">A. 快乐</span>
+                                    </label>
+                                    <label class="option">
+                                        <input type="radio" name="q1" value="b">
+                                        <span class="option-text">B. 愤怒</span>
+                                    </label>
+                                    <label class="option">
+                                        <input type="radio" name="q1" value="c">
+                                        <span class="option-text">C. 惊讶</span>
+                                    </label>
+                                    <label class="option">
+                                        <input type="radio" name="q1" value="d">
+                                        <span class="option-text">D. 自满</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 第2题 -->
+                        <div class="question-item" id="question-2">
+                            <div class="question-header">
+                                <span class="question-type">单选题</span>
+                                <span class="question-score">1分</span>
+                            </div>
+                            <div class="question-content">
+                                <h3>2. 认知重构技术的主要目的是什么？</h3>
+                                <div class="options">
+                                    <label class="option">
+                                        <input type="radio" name="q2" value="a">
+                                        <span class="option-text">A. 完全消除负面情绪</span>
+                                    </label>
+                                    <label class="option">
+                                        <input type="radio" name="q2" value="b">
+                                        <span class="option-text">B. 挑战和改变不合理信念</span>
+                                    </label>
+                                    <label class="option">
+                                        <input type="radio" name="q2" value="c">
+                                        <span class="option-text">C. 避免所有压力情境</span>
+                                    </label>
+                                    <label class="option">
+                                        <input type="radio" name="q2" value="d">
+                                        <span class="option-text">D. 忽略情绪反应</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 第3题 -->
+                        <div class="question-item" id="question-3">
+                            <div class="question-header">
+                                <span class="question-type">多选题</span>
+                                <span class="question-score">1分</span>
+                            </div>
+                            <div class="question-content">
+                                <h3>3. 以下哪些是有效的呼吸放松技巧？（多选）</h3>
+                                <div class="options">
+                                    <label class="option">
+                                        <input type="checkbox" name="q3" value="a">
+                                        <span class="option-text">A. 4-7-8呼吸法</span>
+                                    </label>
+                                    <label class="option">
+                                        <input type="checkbox" name="q3" value="b">
+                                        <span class="option-text">B. 快速浅呼吸</span>
+                                    </label>
+                                    <label class="option">
+                                        <input type="checkbox" name="q3" value="c">
+                                        <span class="option-text">C. 腹式呼吸</span>
+                                    </label>
+                                    <label class="option">
+                                        <input type="checkbox" name="q3" value="d">
+                                        <span class="option-text">D. 深呼吸</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 第4题 -->
+                        <div class="question-item" id="question-4">
+                            <div class="question-header">
+                                <span class="question-type">判断题</span>
+                                <span class="question-score">1分</span>
+                            </div>
+                            <div class="question-content">
+                                <h3>4. 接纳情绪意味着赞同或认可情绪所反映的想法。</h3>
+                                <div class="options">
+                                    <label class="option">
+                                        <input type="radio" name="q4" value="true">
+                                        <span class="option-text">A. 正确</span>
+                                    </label>
+                                    <label class="option">
+                                        <input type="radio" name="q4" value="false">
+                                        <span class="option-text">B. 错误</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 测试控制区 -->
+                <div class="test-controls">
+                    <div class="test-info">
+                        <div class="info-card">
+                            <h3><i class="fas fa-info-circle"></i> 测试说明</h3>
+                            <ul>
+                                <li>本次测试共12道题，满分12分</li>
+                                <li>包含单选题、多选题和判断题</li>
+                                <li>考试时间为15分钟，超时自动提交</li>
+                                <li>请确保在良好的网络环境下完成测试</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="info-card">
+                            <h3><i class="fas fa-lightbulb"></i> 答题建议</h3>
+                            <ul>
+                                <li>仔细阅读题目后再作答</li>
+                                <li>多选题请选择所有正确答案</li>
+                                <li>可以随时切换题目，建议先答会的题目</li>
+                                <li>完成所有题目后请检查一遍再提交</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="control-buttons">
+                        <button id="prev-btn" class="btn-secondary" onclick="prevQuestion()">上一题</button>
+                        <button id="next-btn" class="btn-primary" onclick="nextQuestion()">下一题</button>
+                        <button id="submit-btn" class="btn-success" onclick="confirmSubmit()" disabled>提交测试</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 确认提交模态框 -->
+    <div id="confirm-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>确认提交</h3>
+                <button class="close-modal" onclick="closeConfirmModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>您确定要提交测试吗？提交后将无法修改答案。</p>
+                <div class="unanswered-warning" style="display: none;">
+                    <p><i class="fas fa-exclamation-triangle"></i> 您还有未完成的题目，确定要提交吗？</p>
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn-secondary" onclick="closeConfirmModal()">取消</button>
+                    <button class="btn-success" onclick="submitTest()">确认提交</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 提交成功模态框 -->
+    <div id="success-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>测试完成！</h3>
+            </div>
+            <div class="modal-body">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <p>您已成功提交测试，正在生成评估报告...</p>
+                <div class="loading-spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="footer-logo">
+                        <i class="fas fa-heart"></i>
+                        <span>心灵守护</span>
+                    </div>
+                    <p>专业的心理咨询与评估平台，守护您的心理健康</p>
+                </div>
+                <div class="footer-links">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="../index.html#services">服务介绍</a></li>
+                        <li><a href="psychologists.html">咨询师团队</a></li>
+                        <li><a href="../index.html#learning">心理学习</a></li>
+                        <li><a href="../index.html#assessment">心理评估</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>联系我们</h4>
+                    <p><i class="fas fa-phone"></i> 400-123-4567</p>
+                    <p><i class="fas fa-envelope"></i> contact@xinlingshouhu.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 北京市朝阳区心理健康中心</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 心灵守护 版权所有 | 京ICP备12345678号</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/assessment.js"></script>
+</body>
+</html>
